@@ -1,0 +1,41 @@
+# tlaplus-sandbox
+
+PlusCal を中心に、TLA+ の仕様を動かしながら学ぶためのリポジトリです。仕様を `specs/` に、そこから得た理解を `wiki/` に書きます。
+
+## セットアップ
+
+[mise](https://mise.jdx.dev/) が必要です。リポジトリのルートで次を実行します。
+
+```sh
+mise trust
+mise install
+mise run setup
+```
+
+`mise install` は Java を入れます。`mise run setup` は、PlusCal の変換器とモデル検査器 TLC を含む `tla2tools.jar` を `.tools/` に入れます。どちらも版を `mise.toml` で固定しています。
+
+## 仕様を動かす
+
+```sh
+mise run check specs/concurrency/lost_update.tla
+```
+
+PlusCal で書いた仕様は TLA+ に変換してから検査し、変換した TLA+ を同じ `.tla` ファイルに書き込みます。検査する性質は同じ名前の `.cfg` ファイルに書きます。
+
+| 仕様 | 内容 | 検査の結果 |
+| --- | --- | --- |
+| [concurrency/lost_update](specs/concurrency/lost_update.tla) | 2つのプロセスが同じ変数を読んでから書く PlusCal の例 | 更新が失われる反例が出る |
+| [operators/scratch](specs/operators/scratch.tla) | 式の値を画面に出す練習用ファイル | `3723` を表示して終わる |
+| [tla/hour_clock](specs/tla/hour_clock.tla) | PlusCal を使わずに書いた時計 | エラーなし |
+
+## 理解を wiki に残す
+
+`wiki/` は [LLM Wiki](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f) の考え方で運用します。教材を読んだり仕様を動かしたりして分かったことをエージェントに話すと、エージェントが関係するページを更新します。理解が変わったときは本文を書き直し、前の理解を「理解の変遷」に残します。
+
+読み始めるページは [wiki/index.md](wiki/index.md) です。エージェントが従う規則は [CLAUDE.md](CLAUDE.md) にあります。
+
+## 教材と出典
+
+教材は Hillel Wayne の [Learn TLA+](https://learntla.com/) です。`specs/` のディレクトリ名はこの教材のページ名に合わせています。
+
+`specs/operators/scratch.tla` の `ToSeconds` と `Earlier` は、教材の [Operators and Values](https://learntla.com/core/operators.html) から写しました。教材のライセンスは [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) です。
