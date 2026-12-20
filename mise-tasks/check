@@ -1,0 +1,36 @@
+#!/usr/bin/env bash
+#MISE description="仕様を検査する。PlusCal があれば先に TLA+ へ変換する（例: mise run check specs/concurrency/lost_update.tla）"
+#MISE depends=["setup"]
+set -euo pipefail
+
+if [[ $# -lt 1 ]]; then
+  echo "使い方: mise run check <仕様.tla> [TLC のオプション...]" >&2
+  exit 2
+fi
+
+# mise はタスクをリポジトリのルートで動かすので、呼び出した場所からの相対パスに戻す
+cd "${MISE_ORIGINAL_CWD:-$PWD}"
+if [[ ! -f "$1" ]]; then
+  echo "check: $1 がない" >&2
+  exit 2
+fi
+cd "$(dirname "$1")"
+spec="$(basename "$1")"
+shift
+cfg="${spec%.tla}.cfg"
+
+if grep -qE -- '--(fair[[:space:]]+)?algorithm' "$spec"; then
+  # 既存の .cfg は手で書いた検査項目を持つので、変換器に書き換えさせない
+  if [[ -f "$cfg" ]]; then
+    java -cp "$TLA_TOOLS_JAR" pcal.trans -nocfg "$spec"
+  else
+    java -cp "$TLA_TOOLS_JAR" pcal.trans "$spec"
+  fi
+  rm -f "${spec%.tla}.old"
+elif [[ ! -f "$cfg" ]]; then
+  echo "check: $cfg がない。式の値を見るだけなら空のファイルでよい" >&2
+  exit 2
+fi
+
+# -noGenerateSpecTE: 反例のたびに再現用の仕様ファイルが増えるのを止める
+exec java -XX:+UseParallelGC -cp "$TLA_TOOLS_JAR" tlc2.TLC -noGenerateSpecTE "$@" "$spec"

@@ -1,0 +1,7 @@
+[tools]
+java = "temurin-21.0.9+10.0.LTS"
+
+[env]
+TLA_TOOLS_VERSION = "1.8.0"
+TLA_TOOLS_SHA256 = "b6cd3c359d6b9f5ee8af6699fb8e0e87606cbbff644954fbe79fd8f4b68da6f7"
+TLA_TOOLS_JAR = "{{config_root}}/.tools/tla2tools.jar"

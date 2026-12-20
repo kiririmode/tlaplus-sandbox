@@ -1,0 +1,16 @@
+# mise run setup が入れる jar
+/.tools/
+
+# TLC の作業ファイルと反例の再現用ファイル
+states/
+*_TTrace_*.tla
+*_TTrace_*.bin
+
+# PlusCal の変換器と VS Code 拡張の出力
+*.old
+*.out
+*.dot
+*.pdf
+*.toolbox/
+
+.DS_Store

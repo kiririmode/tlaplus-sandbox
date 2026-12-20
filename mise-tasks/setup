@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+#MISE description="tla2tools.jar（PlusCal の変換器とモデル検査器 TLC）を .tools/ に入れる"
+set -euo pipefail
+
+verify() { echo "${TLA_TOOLS_SHA256}  $1" | shasum -a 256 -c - >/dev/null 2>&1; }
+
+if [[ -f "$TLA_TOOLS_JAR" ]] && verify "$TLA_TOOLS_JAR"; then
+  exit 0
+fi
+
+mkdir -p "$(dirname "$TLA_TOOLS_JAR")"
+tmp="$(mktemp "${TLA_TOOLS_JAR}.XXXXXX")"
+trap 'rm -f "$tmp"' EXIT
+curl -fsSL -o "$tmp" \
+  "https://github.com/tlaplus/tlaplus/releases/download/v${TLA_TOOLS_VERSION}/tla2tools.jar"
+if ! verify "$tmp"; then
+  echo "setup: tla2tools.jar の SHA-256 が mise.toml の値と違う" >&2
+  exit 1
+fi
+mv "$tmp" "$TLA_TOOLS_JAR"
+echo "setup: tla2tools.jar v${TLA_TOOLS_VERSION} を入れた"
