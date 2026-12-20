@@ -25,6 +25,7 @@ PlusCal で書いた仕様は TLA+ に変換してから検査し、変換した
 | 仕様 | 内容 | 検査の結果 |
 | --- | --- | --- |
 | [concurrency/lost_update](specs/concurrency/lost_update.tla) | 2つのプロセスが同じ変数を読んでから書く PlusCal の例 | 更新が失われる反例が出る |
+| [hello-world/HelloWorld](specs/hello-world/HelloWorld.tla) | `hello, world` を表示する最小の PlusCal の例（[出典](https://hazm.at/mox/lang/tla+/index.html)） | エラーなし |
 | [operators/scratch](specs/operators/scratch.tla) | 式の値を画面に出す練習用ファイル | `3723` を表示して終わる |
 | [pluscal/one_label](specs/pluscal/one_label.tla) | 3つの文を1つのラベルに置いた PlusCal の例 | エラーなし。2状態 |
 | [pluscal/two_labels](specs/pluscal/two_labels.tla) | `one_label` の最後の文の前にラベルを足した例 | エラーなし。3状態 |
