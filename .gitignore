@@ -5,6 +5,7 @@
 states/
 *_TTrace_*.tla
 *_TTrace_*.bin
+*.tlc
 
 # PlusCal の変換器と VS Code 拡張の出力
 *.old
