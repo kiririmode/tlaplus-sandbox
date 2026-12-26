@@ -29,8 +29,19 @@ PlusCal で書いた仕様は TLA+ に変換してから検査し、変換した
 | [hello-world/HelloWorld](specs/hello-world/HelloWorld.tla) | `hello, world` を表示する最小の PlusCal の例（[出典](https://hazm.at/mox/lang/tla+/index.html)） | エラーなし |
 | [operators/scratch](specs/operators/scratch.tla) | 式の値を画面に出す練習用ファイル | `3723` を表示して終わる |
 | [operators/without_integers](specs/operators/without_integers.tla) | `EXTENDS Integers` を書かずに `+` を使った PlusCal の例 | `+` の定義がないというエラーで、検査の前に止まる |
+| [pluscal/auto_labels](specs/pluscal/auto_labels.tla) | `double_update` のラベルを省いた例 | 変換器がラベルを2つ足す。エラーなし。3状態 |
+| [pluscal/double_update](specs/pluscal/double_update.tla) | 1つのラベルの中で同じ変数を2回更新した PlusCal の例 | ラベルが足りないというエラーで、変換できない |
+| [pluscal/if_label](specs/pluscal/if_label.tla) | `if` の枝の中にラベルがあり、`if` の直後にラベルがない例 | ラベルが足りないというエラーで、変換できない |
+| [pluscal/if_label_after](specs/pluscal/if_label_after.tla) | `if_label` の `if` の直後にラベルを足した例 | エラーなし。7状態 |
+| [pluscal/if_syntax](specs/pluscal/if_syntax.tla) | `if`、`elsif`、`else` と、式の `IF` の書き方の例 | エラーなし。6状態 |
 | [pluscal/one_label](specs/pluscal/one_label.tla) | 3つの文を1つのラベルに置いた PlusCal の例 | エラーなし。2状態 |
+| [pluscal/split_update](specs/pluscal/split_update.tla) | `double_update` の2回の更新を2つのラベルに分けた例 | エラーなし。3状態 |
+| [pluscal/swap](specs/pluscal/swap.tla) | `with` を使わずに2つの変数の値を入れ替えようとした例 | 入れ替わらない反例が出る |
+| [pluscal/swap_with](specs/pluscal/swap_with.tla) | `swap` を `with` で書き直した例（[出典](https://learntla.com/core/pluscal.html#with)を改変） | エラーなし。2状態 |
 | [pluscal/two_labels](specs/pluscal/two_labels.tla) | `one_label` の最後の文の前にラベルを足した例 | エラーなし。3状態 |
+| [pluscal/while_states](specs/pluscal/while_states.tla) | `while` を3周したときの状態の数を数える例 | エラーなし。5状態 |
+| [pluscal/while_syntax](specs/pluscal/while_syntax.tla) | `while` で1から4までを足す例 | エラーなし |
+| [pluscal/with_syntax](specs/pluscal/with_syntax.tla) | `with` で値に名前を付ける書き方と、集合の要素を選ぶ書き方の例 | エラーなし。5状態 |
 | [tla/hour_clock](specs/tla/hour_clock.tla) | PlusCal を使わずに書いた時計 | エラーなし |
 
 ## 理解を wiki に残す
