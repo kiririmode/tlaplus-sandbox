@@ -1,6 +1,6 @@
 ---
 status: 未確認
-updated: 2026-12-20
+updated: 2026-12-26
 ---
 
 # 状態とステップ
@@ -24,7 +24,7 @@ PlusCal では、ラベル1つ分の処理をまとめて実行すると1ステ�
 | [one_label.tla](../specs/pluscal/one_label.tla) | `First` | 2 | 1 |
 | [two_labels.tla](../specs/pluscal/two_labels.tla) | `First` と `Second` | 3 | 2 |
 
-状態の数は、TLC の出力の `2 distinct states found` と `3 distinct states found` から写した。
+状態の数は、TLC の出力の `2 distinct states found` と `3 distinct states found` から写した。出力に並ぶ数の意味は、[TLC の統計の読み方](state-counts.md)に書いた。
 
 教材では [PlusCal の Labels](https://learntla.com/core/pluscal.html#labels) が、ラベルは1ステップで起きることのすべてを表すと説明している。
 
