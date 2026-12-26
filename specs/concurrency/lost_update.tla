@@ -13,7 +13,7 @@ end define;
 process worker \in 1..2
 variables tmp = 0;
 begin
-  \* ラベルからラベルまでが、割り込まれない1歩になる
+  \* ラベルからラベルまでが、割り込まれない1ステップになる
   Read:
     tmp := x;
   Write:
