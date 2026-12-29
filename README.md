@@ -27,6 +27,10 @@ PlusCal で書いた仕様は TLA+ に変換してから検査し、変換した
 | [concurrency/atomic_update](specs/concurrency/atomic_update.tla) | `lost_update` の読む処理と書く処理を1つのラベルにまとめた例 | エラーなし。5状態 |
 | [concurrency/lost_update](specs/concurrency/lost_update.tla) | 2つのプロセスが同じ変数を読んでから書く PlusCal の例 | 更新が失われる反例が出る |
 | [hello-world/HelloWorld](specs/hello-world/HelloWorld.tla) | `hello, world` を表示する最小の PlusCal の例（[出典](https://hazm.at/mox/lang/tla+/index.html)） | エラーなし |
+| [invariants/always_unique](specs/invariants/always_unique.tla) | 「`is_unique` はいつも `TRUE`」という、成り立たない条件を検査する例（[出典](https://learntla.com/core/invariants.html#invariants)を改変） | `<<1, 1, 1, 1>>` の反例が出る |
+| [invariants/correct_every_state](specs/invariants/correct_every_state.tla) | `is_unique` が正しいことを、すべての状態で検査しようとした例（[出典](https://learntla.com/core/invariants.html#testing-duplicates)を改変） | 最初の状態で破れる反例が出る |
+| [invariants/correct_when_done](specs/invariants/correct_when_done.tla) | `is_unique` が正しいことを、処理が終わった状態だけで検査する例（[出典](https://learntla.com/core/invariants.html#testing-duplicates)を改変） | エラーなし。60,000状態 |
+| [invariants/type_invariant](specs/invariants/type_invariant.tla) | 変数がとりうる値の範囲を検査する例（[出典](https://learntla.com/core/invariants.html#invariants)を改変） | エラーなし。60,000状態 |
 | [operators/product_syntax](specs/operators/product_syntax.tla) | 直積 `\X` の書き方の例 | エラーなし |
 | [operators/scratch](specs/operators/scratch.tla) | 式の値を画面に出す練習用ファイル | `3723` を表示して終わる |
 | [operators/sequence_syntax](specs/operators/sequence_syntax.tla) | 列の書き方と演算子の例 | エラーなし |
