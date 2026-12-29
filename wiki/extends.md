@@ -1,6 +1,6 @@
 ---
 status: 未確認
-updated: 2026-12-26
+updated: 2026-12-29
 ---
 
 # 標準モジュールの読み込み
@@ -20,7 +20,7 @@ updated: 2026-12-26
 
 `=` と `\in`、`1` のような数字は、何も読み込まなくても使える。
 
-`EXTENDS` は1つの仕様に1行しか書けない。複数のモジュールを読み込むときは、`EXTENDS Integers, TLC` のようにカンマで並べる。`TLC` は、`print` を使うために読み込む [TLC モジュール](tlc-module.md)である。
+`EXTENDS` は1つの仕様に1行しか書けない。複数のモジュールを読み込むときは、`EXTENDS Integers, TLC` のようにカンマで並べる。`TLC` は、`print` を使うために読み込む [TLC モジュール](tlc-module.md)である。[列](sequences.md)の長さなどを調べるには `Sequences` を、[集合](sets.md)の要素を数えるには `FiniteSets` を読み込む。
 
 `EXTENDS` は、クラスの継承とは違う。変数に型を付ける働きはなく、`Integers` を読み込んでも変数は整数型にならない。
 
