@@ -95,3 +95,7 @@
 ## [2026-12-29] ingest | 終わった状態だけで正しさを検査した
 
 `Terminating => IsCorrect` という案を試すと、不変条件に使えない式だというエラーが出た。`pc = "Done"` を使うと、エラーなしで検査が終わった。[不変条件](invariants.md)に書き方と理由を足し、[最初の状態を複数にする](initial-states.md)の疑問を1つ解いた。
+
+## [2026-12-29] ingest | 未確認のページをすべて確認済みにした
+
+ユーザーが次の15ページを読んで確かめたので、確認済みにした。[列](sequences.md)、[集合](sets.md)、[直積](cartesian-product.md)、[最初の状態を複数にする](initial-states.md)、[不変条件](invariants.md)、[PlusCal の記法の読み方](pluscal-notation.md)、[ラベルの規則](label-rules.md)、[PlusCal の if](pluscal-if.md)、[PlusCal の with](pluscal-with.md)、[PlusCal の while](pluscal-while.md)、[更新の順番](update-order.md)、[状態とステップ](steps.md)、[TLC の統計の読み方](state-counts.md)、[標準モジュールの読み込み](extends.md)、[TLC モジュール](tlc-module.md)。
