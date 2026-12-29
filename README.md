@@ -27,6 +27,7 @@ PlusCal で書いた仕様は TLA+ に変換してから検査し、変換した
 | [concurrency/atomic_update](specs/concurrency/atomic_update.tla) | `lost_update` の読む処理と書く処理を1つのラベルにまとめた例 | エラーなし。5状態 |
 | [concurrency/lost_update](specs/concurrency/lost_update.tla) | 2つのプロセスが同じ変数を読んでから書く PlusCal の例 | 更新が失われる反例が出る |
 | [hello-world/HelloWorld](specs/hello-world/HelloWorld.tla) | `hello, world` を表示する最小の PlusCal の例（[出典](https://hazm.at/mox/lang/tla+/index.html)） | エラーなし |
+| [operators/product_syntax](specs/operators/product_syntax.tla) | 直積 `\X` の書き方の例 | エラーなし |
 | [operators/scratch](specs/operators/scratch.tla) | 式の値を画面に出す練習用ファイル | `3723` を表示して終わる |
 | [operators/sequence_syntax](specs/operators/sequence_syntax.tla) | 列の書き方と演算子の例 | エラーなし |
 | [operators/set_syntax](specs/operators/set_syntax.tla) | 集合の書き方と演算子の例 | エラーなし |
@@ -34,6 +35,7 @@ PlusCal で書いた仕様は TLA+ に変換してから検査し、変換した
 | [pluscal/auto_labels](specs/pluscal/auto_labels.tla) | `double_update` のラベルを省いた例 | 変換器がラベルを2つ足す。エラーなし。3状態 |
 | [pluscal/double_update](specs/pluscal/double_update.tla) | 1つのラベルの中で同じ変数を2回更新した PlusCal の例 | ラベルが足りないというエラーで、変換できない |
 | [pluscal/duplicates](specs/pluscal/duplicates.tla) | 列に同じ値が2回出るかを調べる例（[出典](https://learntla.com/core/pluscal.html#a-duplication-checker)） | エラーなし。6状態 |
+| [pluscal/duplicates_all_inputs](specs/pluscal/duplicates_all_inputs.tla) | `duplicates` の調べる列を、1から10までの値を4つ並べた列すべてにした例（[出典](https://learntla.com/core/pluscal.html#starting-states)） | エラーなし。60,000状態 |
 | [pluscal/duplicates_two_inputs](specs/pluscal/duplicates_two_inputs.tla) | `duplicates` の調べる列を2通りにした例（[出典](https://learntla.com/core/pluscal.html#testing-more-inputs)） | エラーなし。12状態 |
 | [pluscal/if_label](specs/pluscal/if_label.tla) | `if` の枝の中にラベルがあり、`if` の直後にラベルがない例 | ラベルが足りないというエラーで、変換できない |
 | [pluscal/if_label_after](specs/pluscal/if_label_after.tla) | `if_label` の `if` の直後にラベルを足した例 | エラーなし。7状態 |
