@@ -48,6 +48,8 @@ begin
 
 この検査では、`is_unique` が正しいかを TLC に確かめさせていない。`.cfg` に条件を書いていないためである。上の値は、TLC に状態を出力させて読んだ。
 
+[duplicates_all_inputs.tla](../specs/pluscal/duplicates_all_inputs.tla) では、[直積](cartesian-product.md)を使い、1から10までの値を4つ並べた列をすべて調べた。最初の状態は10,000、異なる状態は60,000だった。ここでも `seq` の値が最後まで残るので、列ごとに6つの状態ができ、合流しない。検査は約1秒で終わった。
+
 [thousand_starts.tla](../specs/pluscal/thousand_starts.tla) では、上の `x \in 1..1000` の例を検査した。異なる状態は1002で、内訳は次のとおりだった。
 
 | `pc` | `x` | 異なる状態の数 |
