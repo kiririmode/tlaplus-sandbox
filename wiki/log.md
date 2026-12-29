@@ -51,3 +51,19 @@
 ## [2026-12-26] ingest | while の状態を数えた
 
 4つという予想に対して、異なる状態は5つだった。[PlusCal の while](pluscal-while.md)に1周ごとの状態の数え方を足し、[状態とステップ](steps.md)の疑問を1つ解いた。
+
+## [2026-12-29] ingest | 列と集合の書き方をまとめた
+
+教材の「A Duplication Checker」に入る前に、`sequence_syntax` と `set_syntax` を動かし、[列](sequences.md)と[集合](sets.md)を作った。[標準モジュールの読み込み](extends.md)からもリンクし、[一覧](index.md)に足した。
+
+## [2026-12-29] ingest | 重複を調べる仕様の状態を数えた
+
+5つという予想に対して、異なる状態は6つだった。[PlusCal の while](pluscal-while.md)に、最後の状態は `pc` だけが違うことを足した。[状態とステップ](steps.md)には、状態に `pc` も含むことを足し、[列](sequences.md)からリンクした。
+
+## [2026-12-29] ingest | 最初の状態を複数にする書き方をまとめた
+
+教材の「Testing More Inputs」に入る前に、`if_syntax` を動かし直し、[最初の状態を複数にする](initial-states.md)を作った。[PlusCal の with](pluscal-with.md)からもリンクした。
+
+## [2026-12-29] ingest | 調べる列を2通りにした
+
+異なる状態は12で、`is_unique` は `FALSE` と `TRUE` になるという予想どおりの結果になった。[最初の状態を複数にする](initial-states.md)に結果と、次の疑問を足した。
