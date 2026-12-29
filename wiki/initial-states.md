@@ -46,7 +46,7 @@ begin
 | `<<1, 2, 3, 2>>` | `{1, 2, 3}` | `FALSE` |
 | `<<1, 2, 3, 4>>` | `{1, 2, 3, 4}` | `TRUE` |
 
-この検査では、`is_unique` が正しいかを TLC に確かめさせていない。`.cfg` に条件を書いていないためである。上の値は、TLC に状態を出力させて読んだ。
+この検査では、`is_unique` が正しいかを TLC に確かめさせていない。`.cfg` に条件を書いていないためである。確かめさせる方法は、[不変条件](invariants.md)に書いた。上の値は、TLC に状態を出力させて読んだ。
 
 [duplicates_all_inputs.tla](../specs/pluscal/duplicates_all_inputs.tla) では、[直積](cartesian-product.md)を使い、1から10までの値を4つ並べた列をすべて調べた。最初の状態は10,000、異なる状態は60,000だった。ここでも `seq` の値が最後まで残るので、列ごとに6つの状態ができ、合流しない。検査は約1秒で終わった。
 
@@ -62,7 +62,7 @@ begin
 
 ## 疑問
 
-- `is_unique` が正しいことを、TLC にどう確かめさせるか。教材の次の章 [Writing an Invariant](https://learntla.com/core/invariants.html) で扱う。
+まだない。
 
 ## 理解の変遷
 
