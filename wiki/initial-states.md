@@ -20,6 +20,19 @@ PlusCal の `variables` では変数の最初の値を2通りの書き方で決�
 
 集合の要素には数だけでなく[列](sequences.md)なども書ける。範囲を表す `1..3` も集合なので、`x \in 1..3` とも書ける。
 
+最初の状態を増やしても、異なる状態が同じ割合で増えるとは限らない。違う最初の状態から始めても、途中で全変数の値が同じになれば、そこから先は1つの状態として数える。
+
+```text
+variables x \in 1..1000;
+begin
+  A:
+    x := 0;
+  B:
+    x := x + 1;
+```
+
+この例では、`A` を終えると `x` は必ず0になる。1000個の最初の状態が、ここで1つの状態に合流する。
+
 `\in` は [with](pluscal-with.md) でも使う。`variables` の `\in` は最初の値を選び、`with` の `\in` は処理の途中で値を選ぶ。
 
 ## 根拠
@@ -35,13 +48,20 @@ PlusCal の `variables` では変数の最初の値を2通りの書き方で決�
 
 この検査では、`is_unique` が正しいかを TLC に確かめさせていない。`.cfg` に条件を書いていないためである。上の値は、TLC に状態を出力させて読んだ。
 
+[thousand_starts.tla](../specs/pluscal/thousand_starts.tla) では、上の `x \in 1..1000` の例を検査した。異なる状態は1002で、内訳は次のとおりだった。
+
+| `pc` | `x` | 異なる状態の数 |
+| --- | --- | --- |
+| `"A"` | 1から1000 | 1000 |
+| `"B"` | 0 | 1 |
+| `"Done"` | 1 | 1 |
+
 教材では [Testing More Inputs](https://learntla.com/core/pluscal.html#testing-more-inputs) がこの書き方を説明している。
 
 ## 疑問
 
-- 最初の状態が違っても、途中で変数の値が同じになれば、異なる状態の数はどうなるか。[thousand_starts.tla](../specs/pluscal/thousand_starts.tla) で試す。
 - `is_unique` が正しいことを、TLC にどう確かめさせるか。教材の次の章 [Writing an Invariant](https://learntla.com/core/invariants.html) で扱う。
 
 ## 理解の変遷
 
-まだない。
+- 2026-12-29: `thousand_starts` の異なる状態は2002だと予想した。検査すると1002だった。`A` を終えた状態は、どの最初の状態から来ても `x = 0`、`pc = "B"` の1つだった。

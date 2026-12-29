@@ -1,6 +1,6 @@
 ---
 status: 未確認
-updated: 2026-12-26
+updated: 2026-12-29
 ---
 
 # TLC の統計の読み方
@@ -44,6 +44,8 @@ Found が Distinct より多いのは異常ではない。すでに見つけた�
 | [one_label.tla](../specs/pluscal/one_label.tla) | 3 | 2 | 0 | エラーなし |
 | [two_labels.tla](../specs/pluscal/two_labels.tla) | 4 | 3 | 0 | エラーなし |
 | [lost_update.tla](../specs/concurrency/lost_update.tla) | 13 | 12 | 3 | 反例が出て途中で止まった |
+
+[thousand_starts.tla](../specs/pluscal/thousand_starts.tla) では、Found が2002、Distinct が1002になった。1000個の[最初の状態](initial-states.md)が、次のステップでどれも同じ状態に着くからである。Found は、最初の1000、同じ状態に着いた1000回、`B` の1回、`Terminating` の1回を足した数である。
 
 コマンドで実行したときは、同じ数が `4 states generated, 3 distinct states found, 0 states left on queue.` と `The depth of the complete state graph search is 3.` の形で出る。
 

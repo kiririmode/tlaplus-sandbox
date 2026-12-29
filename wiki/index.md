@@ -8,7 +8,7 @@
 - [PlusCal の if](pluscal-if.md): `if` は実行する文を選び、`else` を省ける。式の `IF` は値を選び、`ELSE` を省けない。（未確認）
 - [PlusCal の with](pluscal-with.md): `with` は、ラベルの中で使う一時的な名前を作る。`\in` を使うと、集合の要素を1つ選ぶ。（未確認）
 - [PlusCal の while](pluscal-while.md): `while` は、条件が成り立つ間、文を繰り返す。直前にラベルが要る。中にラベルがなければ、1周が1ステップになる。（未確認）
-- [最初の状態を複数にする](initial-states.md): `variables` で `x \in S` と書くと、集合の要素ごとに最初の状態ができ、TLC がすべてを調べる。（未確認）
+- [最初の状態を複数にする](initial-states.md): `variables` で `x \in S` と書くと、集合の要素ごとに最初の状態ができ、TLC がすべてを調べる。途中で同じ状態に合流することもある。（未確認）
 - [更新の順番](update-order.md): 1つのラベルの中でも、更新したあとに読むと更新後の値になる。（未確認）
 
 ## TLA+
