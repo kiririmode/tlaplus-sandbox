@@ -1,0 +1,62 @@
+---- MODULE duplicates_all_inputs ----
+\* duplicates の調べる列を、1から10までの値を4つ並べた列すべてにした例
+\* 出典: https://learntla.com/core/pluscal.html#starting-states (Hillel Wayne, CC BY 4.0)。コメントを足した
+EXTENDS Integers, Sequences, TLC
+
+S == 1..10
+
+(* --algorithm duplicates_all_inputs
+variables
+  seq \in S \X S \X S \X S;  \* 調べる列
+  index = 1;             \* いま見ている位置
+  seen = {};             \* これまでに見た値
+  is_unique = TRUE;      \* 重複がなければ TRUE のまま
+
+begin
+  Iterate:
+    while index <= Len(seq) do
+      if seq[index] \notin seen then
+        seen := seen \union {seq[index]};
+      else
+        is_unique := FALSE;
+      end if;
+      index := index + 1;
+    end while;
+end algorithm; *)
+\* BEGIN TRANSLATION (chksum(pcal) = "e62181b8" /\ chksum(tla) = "ee8efe86")
+VARIABLES pc, seq, index, seen, is_unique
+
+vars == << pc, seq, index, seen, is_unique >>
+
+Init == (* Global variables *)
+        /\ seq \in S \X S \X S \X S
+        /\ index = 1
+        /\ seen = {}
+        /\ is_unique = TRUE
+        /\ pc = "Iterate"
+
+Iterate == /\ pc = "Iterate"
+           /\ IF index <= Len(seq)
+                 THEN /\ IF seq[index] \notin seen
+                            THEN /\ seen' = (seen \union {seq[index]})
+                                 /\ UNCHANGED is_unique
+                            ELSE /\ is_unique' = FALSE
+                                 /\ seen' = seen
+                      /\ index' = index + 1
+                      /\ pc' = "Iterate"
+                 ELSE /\ pc' = "Done"
+                      /\ UNCHANGED << index, seen, is_unique >>
+           /\ seq' = seq
+
+(* Allow infinite stuttering to prevent deadlock on termination. *)
+Terminating == pc = "Done" /\ UNCHANGED vars
+
+Next == Iterate
+           \/ Terminating
+
+Spec == Init /\ [][Next]_vars
+
+Termination == <>(pc = "Done")
+
+\* END TRANSLATION 
+====
