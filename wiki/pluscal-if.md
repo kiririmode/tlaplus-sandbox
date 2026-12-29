@@ -1,5 +1,5 @@
 ---
-status: 未確認
+status: 確認済み
 updated: 2026-12-26
 ---
 
